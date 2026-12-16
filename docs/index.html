@@ -357,14 +357,14 @@ function briefToText(b){
   ...(b.claims||[]).map((c,i)=>'Claim '+(i+1)+': '+c),
   b.affiliateLink||'', b.disclosure||''].join('\n');
 }
-let currentixture = 'good';
+let currentFixture = 'good';
   function loadFixture(which){
-  currentixture = which;
+  currentFixture = which;
     document.getElementById('briefText').value = briefToText(FIXTURES[which]);
   score(which);
 }
 function score(which){
-    const fixture = which || currentixture;
+    const fixture = which || currentFixture;
   const text = document.getElementById('briefText').value;
   const parsed = parseBriefText(text);
   const issues = fixture === 'good' ? ISSUES : [];
