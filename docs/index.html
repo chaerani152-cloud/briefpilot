@@ -357,14 +357,17 @@ function briefToText(b){
   ...(b.claims||[]).map((c,i)=>'Claim '+(i+1)+': '+c),
   b.affiliateLink||'', b.disclosure||''].join('\n');
 }
-function loadFixture(which){
-  document.getElementById('briefText').value = briefToText(FIXTURES[which]);
+let currentixture = 'good';
+  function loadFixture(which){
+  currentixture = which;
+    document.getElementById('briefText').value = briefToText(FIXTURES[which]);
   score(which);
 }
 function score(which){
+    const fixture = which || currentixture;
   const text = document.getElementById('briefText').value;
   const parsed = parseBriefText(text);
-  const issues = which === 'good' ? ISSUES : [];
+  const issues = fixture === 'good' ? ISSUES : [];
   const r = evaluateBrief(parsed.brief, issues, TODAY);
   const cls = r.verdict === 'GO' ? 'go' : r.verdict === 'CONDITIONAL' ? 'cond' : 'nogo';
   const axis = (a) => '<p><b>'+a.label+'</b> '+a.score+'/'+a.max+'</p><div class="bar"><div style="width:'+(a.score/a.max*100)+'%"></div></div>';
